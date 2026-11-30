@@ -310,6 +310,16 @@ def add_update(form, issue_number):
             + "\n".join(places))
 
 
+def parse_authors(text):
+    """'A, B and C' or one name per line -> ['A', 'B', 'C']."""
+    text = clean_text(text, 3000)
+    if not text:
+        return []
+    text = re.sub(r"\s*(?:,\s*)?(?:\band\b|&)\s+", ", ", text.replace("\n", ", ").replace(";", ","))
+    names = [one_line(name, 120) for name in text.split(",")]
+    return [name for name in names if name][:60]
+
+
 def add_publication(form, issue_number):
     title = one_line(form.get("title", ""), 400)
     if not title:
@@ -326,6 +336,9 @@ def add_publication(form, issue_number):
     if any(one_line(str(p.get("title", "")), 400).lower() == title.lower() for p in publications):
         raise FormError("A publication with this exact title is already on the website.")
     entry = {"title": title, "year": int(year_text), "type": kind}
+    authors = parse_authors(form.get("authors", ""))
+    if authors:
+        entry["authors"] = authors
     if venue:
         entry["venue"] = venue
     entry["url"] = link

@@ -3,6 +3,7 @@
     "title": "A Century of Tidal Transformation in the Delaware Estuary: Anthropogenic Modification, Nonlinear Harmonic Response, and Flood-Relevant High-Water Duration",
     "year": 2026,
     "type": "Preprint",
+    "authors": ["Md Nurul Kadir", "Jorge Lorenzo-Trueba", "Taznin Naher", "Stefan A. Talke", "Thomas Wahl", "Sönke Dangendorf"],
     "venue": "ESS Open Archive",
     "url": "https://doi.org/10.22541/essoar.15008019/v1",
     "link_label": "DOI"
@@ -11,6 +12,7 @@
     "title": "Localized Decline in Tidal Overtides Reveals Anthropogenic Smoothing of the Delaware Estuary",
     "year": 2025,
     "type": "Poster",
+    "authors": ["Md Nurul Kadir", "Taznin Naher", "Jorge Lorenzo-Trueba", "Stefan Talke", "Thomas Wahl", "Sönke Dangendorf", "et al."],
     "venue": "AGU Annual Meeting 2025, New Orleans",
     "url": ""
   },
@@ -18,8 +20,18 @@
     "title": "Unveiling Sediment Bypass Dynamics in Fluvial Deltas: Integrating Wet Fraction Analysis and Stratigraphic Modeling under Sea-Level Oscillations",
     "year": 2024,
     "type": "Presentation",
+    "authors": ["Md Nurul Kadir", "Jorge Lorenzo-Trueba", "Anjali M. Fernandes", "Arvind Singh"],
     "venue": "AGU Annual Meeting, Washington, D.C. (oral)",
     "url": "https://scholar.google.com/scholar?q=%22Unveiling+Sediment+Bypass+Dynamics+in+Fluvial+Deltas%22",
+    "link_label": "Find on Scholar"
+  },
+  {
+    "title": "Enhanced Geomorphic Enthalpy Framework for Modeling Coupled Subaerial and Subaqueous Evolution of Fluvial Deltas under Sea-Level Changes",
+    "year": 2024,
+    "type": "Poster",
+    "authors": ["Jorge Lorenzo-Trueba", "William Anderson", "Viet M. Bui", "Md Nurul Kadir", "Vaughan R. Voller"],
+    "venue": "AGU Annual Meeting, Washington, D.C.",
+    "url": "https://scholar.google.com/scholar?q=%22Enhanced+Geomorphic+Enthalpy+Framework+for+Modeling+Coupled+Subaerial+and+Subaqueous+Evolution%22",
     "link_label": "Find on Scholar"
   },
   {
@@ -30,17 +42,10 @@
     "link_label": "Find on Scholar"
   },
   {
-    "title": "Enhanced Geomorphic Enthalpy Framework for Modeling Coupled Subaerial and Subaqueous Evolution of Fluvial Deltas under Sea-Level Changes",
-    "year": 2024,
-    "type": "Poster",
-    "venue": "AGU Annual Meeting, Washington, D.C.",
-    "url": "https://scholar.google.com/scholar?q=%22Enhanced+Geomorphic+Enthalpy+Framework+for+Modeling+Coupled+Subaerial+and+Subaqueous+Evolution%22",
-    "link_label": "Find on Scholar"
-  },
-  {
     "title": "Quantifying Estuarine Bathymetric Changes under Sea-Level Cycles: Insights from a Moving Boundary Framework",
     "year": 2024,
     "type": "Preprint",
+    "authors": ["Md Nurul Kadir"],
     "venue": "ESS Open Archive",
     "url": "https://doi.org/10.22541/essoar.170612216.66589059/v2",
     "link_label": "DOI"
@@ -49,7 +54,8 @@
     "title": "Complex Patterns of Sediment Erosion and Deposition under Sea-Level Variations Change: Insights from a Coupled Stratigraphic Experiment and Moving Boundary Modelling Approach for Fluvio-Deltaic Evolution",
     "year": 2024,
     "type": "Preprint",
-    "venue": "ESS Open Archive · poster at CSDMS 2024",
+    "authors": ["Md Nurul Kadir", "Jorge Lorenzo-Trueba", "Anjali M. Fernandes", "Arvind Singh"],
+    "venue": "ESS Open Archive · poster at the CSDMS 2024 Annual Meeting",
     "url": "https://doi.org/10.22541/essoar.171629676.69290430/v1",
     "link_label": "DOI"
   },
@@ -57,6 +63,7 @@
     "title": "Quantification and Spatiotemporal Evolution of Tidal Asymmetry in the Sibsa-Pussur Estuary: A Harmonic Analysis Approach",
     "year": 2024,
     "type": "Article",
+    "authors": ["Md Nurul Kadir", "Taznin Naher"],
     "venue": "Technical Journal, River Research Institute, 16(1), 8–15",
     "url": "https://scholar.google.com/scholar?q=%22Quantification+and+spatiotemporal+evolution+of+tidal+asymmetry+in+the+Sibsa-Pussur+estuary%22",
     "link_label": "Find on Scholar"
@@ -65,12 +72,13 @@
     "title": "A Comprehensive Analysis of Surface Water Changes in Dau Tieng Lake, Vietnam, across Dry and Wet Seasons",
     "year": 2024,
     "type": "Article",
-    "venue": "GSC Advanced Research and Reviews",
+    "authors": ["Taznin Naher", "Md Nurul Nabir", "Md Nurul Kadir"],
+    "venue": "GSC Advanced Research and Reviews, 18(1), 138–149",
     "url": "https://doi.org/10.30574/gscarr.2024.18.1.0008",
     "link_label": "DOI"
   },
   {
-    "title": "Poster Final: Estuarine Bathymetric Change and Water-Level Variation",
+    "title": "Estuarine Bathymetric Change and Water-Level Variation",
     "year": 2024,
     "type": "Poster",
     "url": ""
@@ -79,7 +87,8 @@
     "title": "Review of Riverbank Erosion and Deposition Phenomena in Bangladesh",
     "year": 2023,
     "type": "Article",
-    "venue": "International Journal of Research Publication and Reviews",
+    "authors": ["Md Nurul Kadir", "Taznin Naher"],
+    "venue": "International Journal of Research Publication and Reviews, 4(11), 766–775",
     "url": "https://doi.org/10.55248/gengpi.4.1123.113014",
     "link_label": "DOI"
   },
@@ -87,6 +96,8 @@
     "title": "A Comprehensive Study on River Bank Dynamics of the Brahmaputra River in Bangladesh",
     "year": 2023,
     "type": "Article",
+    "authors": ["Md Nurul Kadir", "Taznin Naher", "Md Nurul Nabir"],
+    "venue": "International Journal of Advances in Engineering and Management, 5(10), 144–149",
     "url": "https://scholar.google.com/scholar?q=%22A+Comprehensive+Study+on+River+Bank+Dynamics+of+the+Brahmaputra+River+in+Bangladesh%22",
     "link_label": "Find on Scholar"
   },
@@ -94,21 +105,26 @@
     "title": "Effective Project Management of Environmental Impact Assessment in a Major Infrastructure Project in Bangladesh",
     "year": 2023,
     "type": "Article",
+    "authors": ["Md Nurul Kadir", "Taznin Naher"],
+    "venue": "International Journal of Research in Engineering and Science, 11(7), 243–248",
     "url": "https://scholar.google.com/scholar?q=%22Effective+Project+Management+of+Environmental+Impact+Assessment+in+a+Major+Infrastructure+Project+in+Bangladesh%22",
     "link_label": "Find on Scholar"
   },
   {
-    "title": "Quantifying Estuarine Bathymetric Changes under Sea-Level Cycles",
+    "title": "Quantifying Estuarine Bathymetric Changes under Sea-Level Cycles: Insights from a Moving Boundary Framework",
     "year": 2023,
     "type": "Poster",
-    "url": "https://scholar.google.com/scholar?q=%22Quantifying+estuarine+bathymetric+changes+under+sea-level+cycles%22",
-    "link_label": "Find on Scholar"
+    "authors": ["Md Nurul Kadir", "Jorge Lorenzo-Trueba"],
+    "venue": "Student Research Symposium, Montclair State University",
+    "url": "https://doi.org/10.22541/essoar.170612216.66589059/v2",
+    "link_label": "Preprint"
   },
   {
     "title": "Environmental Pollution, Ecological and Human Health Risk Assessment of Heavy Metals in Rice Farming Systems near the Buriganga River in Dhaka, Bangladesh",
     "year": 2022,
     "type": "Article",
-    "venue": "International Journal of Environmental Analytical Chemistry",
+    "authors": ["Surovi Kabir", "Abdul Kaium", "Md. Tazul Islam Chowdhury", "Mohammed Ariful Islam", "Simana Akter Bhuiya", "Md. Wadud Ahmed", "Md. Nurul Kadir", "Md. Moniruzzaman", "Md. Sirajul Islam Khan"],
+    "venue": "International Journal of Environmental Analytical Chemistry, 104(11), 2593–2612",
     "url": "https://doi.org/10.1080/03067319.2022.2064752",
     "link_label": "DOI"
   },
@@ -116,6 +132,7 @@
     "title": "COVID-19 and Recycled Wastewater Irrigation: A Review of Implications",
     "year": 2020,
     "type": "Preprint",
+    "authors": ["Md. Moinul Hosain Oliver", "Guna Alankerage Hewa", "David Pezzaniti", "Md. Ariful Haque", "Shamsul Haque", "Md. Manjurul Haque", "Md. Moniruzzaman", "Md. Mostafizar Rahman", "Khokan K. Saha", "Md. Nurul Kadir"],
     "venue": "Preprints.org",
     "url": "https://doi.org/10.20944/preprints202006.0105.v1",
     "link_label": "DOI"
@@ -131,6 +148,7 @@
     "title": "Buriganga River Pollution: Its Causes and Impacts",
     "year": 2015,
     "type": "Conference paper",
+    "authors": ["Md. Gulam Kibria", "Md. Nurul Kadir", "Shah Alam"],
     "venue": "Proc. IICSD-2015, DUET Gazipur, pp. 323–328",
     "url": "https://scholar.google.com/scholar?q=%22Buriganga+River+Pollution%3A+Its+Causes+and+Impacts%22",
     "link_label": "Find on Scholar"
@@ -146,21 +164,26 @@
     "title": "Impacts of Climate Change on Crop Coefficient and Reference Crop Evapotranspiration of Boro Rice in North-East Hydrological Region of Bangladesh",
     "year": 2015,
     "type": "Conference paper",
+    "authors": ["Md. Abedur Rahman", "Nazmun Nahar Karim", "Md. Nurul Kadir", "Taznin Naher"],
     "venue": "Proc. 5th International Conference on Water & Flood Management (ICWFM-2015), BUET",
     "url": "https://scholar.google.com/scholar?q=%22Impacts+of+climate+change+on+crop+coefficient+and+reference+crop+evapotranspiration+of+boro+rice%22",
     "link_label": "Find on Scholar"
   },
   {
-    "title": "Surface Water Salinity Intrusion Assessment of South-West Region of Bangladesh: A GIS-Based Approach",
+    "title": "Intrusion of Surface Water Salinity in the Western Coastal Belt of Bangladesh",
     "year": 2014,
     "type": "Article",
-    "url": "https://scholar.google.com/scholar?q=%22Surface+water+salinity+intrusion+assessment+of+south-west+region+of+Bangladesh%22",
+    "authors": ["Ishtiaq Ahmed", "Md. Nurul Kadir", "Md. Hafez Ahmed"],
+    "venue": "International Journal of Environmental Pollution and Control Research, 1(1), 7–12",
+    "url": "https://scholar.google.com/scholar?q=%22Intrusion+of+surface+water+salinity+in+the+Western+Coastal+belt+of+Bangladesh%22",
     "link_label": "Find on Scholar"
   },
   {
     "title": "Physical Simulation of Rainfall–Runoff System by a Hydrology Bench",
     "year": 2014,
     "type": "Article",
+    "authors": ["Md. Nurul Kadir", "Taznin Naher", "M. Hassanuzzaman Khan"],
+    "venue": "International Journal of Engineering, Sciences and Technologies, 1(1), 1–4",
     "url": "https://scholar.google.com/scholar?q=%22Physical+Simulation+of+Rainfall-Runoff+System+by+a+Hydrology+Bench%22",
     "link_label": "Find on Scholar"
   },
@@ -176,12 +199,15 @@
     "title": "KUET Presentation Final",
     "year": 2014,
     "type": "Presentation",
+    "hidden": true,
     "url": ""
   },
   {
     "title": "Computation of Discharge and Flow Volume for Different Flooding Scenarios in the Lower Meghna Estuary",
     "year": 2014,
     "type": "Conference paper",
+    "authors": ["Ali Mohammad Rezaie", "Sumaiya", "Shah Alam", "Ishtiaq Ahmed", "Hafez Ahmed", "Md. Nurul Kadir", "Muhammad Khalid Bin Siddique", "Mansur Ali Jisan", "Anisul Haque", "Munsur Rahman"],
+    "venue": "Proc. 2nd International Conference on Civil Engineering for Sustainable Development (ICCESD-2014), KUET, Khulna",
     "url": "https://scholar.google.com/scholar?q=%22Computation+of+Discharge+and+Flow+Volume+for+Different+Flooding+Scenario+in+the+Lower+Meghna+Estuary%22",
     "link_label": "Find on Scholar"
   }

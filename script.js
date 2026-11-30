@@ -301,32 +301,72 @@ function renderStrip(root, items, options) {
 }
 
 // ---------- Publications ----------
+// Grouped like a CV: journal articles first, then preprints, proceedings and talks.
+const PUB_GROUPS = [
+  { id: 'journal', label: 'Journal articles', single: 'Journal article', types: ['Article'] },
+  { id: 'preprint', label: 'Preprints', single: 'Preprint', types: ['Preprint'] },
+  { id: 'proceedings', label: 'Conference proceedings', single: 'Conference paper', types: ['Conference paper'] },
+  { id: 'talks', label: 'Conference talks & posters', single: '', types: ['Presentation', 'Poster'] },
+  { id: 'data', label: 'Datasets & software', single: 'Dataset', types: ['Data'] }
+];
+const SELF = /\bKadir\b/i;
+const pubGroup = item => PUB_GROUPS.find(group => group.types.includes(item.type)) || PUB_GROUPS[0];
+const isFirstAuthor = item => Array.isArray(item.authors) && SELF.test(item.authors[0] || '');
+
+function authorLine(authors) {
+  const line = el('p', { class: 'pub-authors' });
+  authors.forEach((name, i) => {
+    const last = i === authors.length - 1 && name !== 'et al.';
+    if (i) line.append(last ? (authors.length === 2 ? ' and ' : ', and ') : ', ');
+    line.append(SELF.test(name) ? el('strong', { text: name }) : name);
+  });
+  return line;
+}
+
+function pubEntry(item) {
+  const url = safeUrl(item.url);
+  const group = pubGroup(item);
+  const tags = el('div', { class: 'pub-tags' },
+    el('span', { class: 'pub-type', 'data-group': group.id, text: group.single || item.type }),
+    isFirstAuthor(item) ? el('span', { class: 'pub-first', text: 'First author' }) : null,
+    el('span', { class: 'pub-year', text: String(item.year || '') }));
+  const title = url
+    ? el('h3', {}, el('a', { href: url, target: '_blank', rel: 'noopener', text: item.title }))
+    : el('h3', { text: item.title });
+  return el('article', { class: 'pub' },
+    el('div', {}, tags, title,
+      Array.isArray(item.authors) && item.authors.length ? authorLine(item.authors) : null,
+      item.venue ? el('p', { class: 'pub-venue', text: item.venue }) : null),
+    url ? el('a', { class: 'pub-link', href: url, target: '_blank', rel: 'noopener', text: `${item.link_label || 'Open'} ↗` }) : el('span'));
+}
+
 function renderPublications(root, items) {
   const filterBar = document.querySelector('[data-pub-filters]');
   const sorted = [...items].sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
-  const draw = type => {
-    const shown = type === 'all' ? sorted : sorted.filter(item => item.type === type);
-    root.replaceChildren(...shown.map(item => {
-      const url = safeUrl(item.url);
-      const details = [item.type, item.year, item.venue].filter(Boolean).join(' · ');
-      const body = el('div', {}, el('h2', { text: item.title }), el('p', { text: details }));
-      return url
-        ? el('a', { class: 'pub', href: url, target: '_blank', rel: 'noopener' }, body,
-            el('span', { class: 'pub-link', text: `${item.link_label || 'Open'} ↗` }))
-        : el('div', { class: 'pub' }, body);
-    }));
-    filterBar?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type)));
+  const draw = filter => {
+    const shown = filter === 'first' ? sorted.filter(isFirstAuthor)
+      : filter === 'all' ? sorted : sorted.filter(item => pubGroup(item).id === filter);
+    const sections = PUB_GROUPS.map(group => {
+      const list = shown.filter(item => pubGroup(item) === group);
+      if (!list.length) return null;
+      return el('section', { class: 'pub-group', 'data-group': group.id },
+        el('h2', { class: 'pub-group-title' }, group.label, el('small', { text: String(list.length) })),
+        el('div', { class: 'pub-list' }, list.map(pubEntry)));
+    }).filter(Boolean);
+    root.replaceChildren(...(sections.length ? sections : [el('p', { class: 'empty-note', text: 'Nothing to show for this filter.' })]));
+    filterBar?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === filter)));
   };
   if (filterBar) {
-    const counts = {};
-    sorted.forEach(item => { counts[item.type] = (counts[item.type] || 0) + 1; });
-    const button = (type, label, count) => {
-      const b = el('button', { type: 'button', 'data-type': type, 'aria-pressed': 'false' }, label, el('small', { text: String(count) }));
-      b.addEventListener('click', () => draw(type));
+    const button = (id, label, count) => {
+      const b = el('button', { type: 'button', 'data-type': id, 'aria-pressed': 'false' }, label, el('small', { text: String(count) }));
+      b.addEventListener('click', () => draw(id));
       return b;
     };
+    const firstCount = sorted.filter(isFirstAuthor).length;
     filterBar.replaceChildren(button('all', 'All', sorted.length),
-      ...Object.keys(counts).sort().map(type => button(type, type, counts[type])));
+      ...(firstCount ? [button('first', 'First author', firstCount)] : []),
+      ...PUB_GROUPS.map(group => [group, sorted.filter(item => pubGroup(item) === group).length])
+        .filter(([, count]) => count).map(([group, count]) => button(group.id, group.label, count)));
   }
   draw('all');
 }
@@ -475,7 +515,7 @@ const pubList = document.querySelector('[data-pubs]');
 const pubCounts = document.querySelectorAll('[data-pub-count]');
 if (pubList || pubCounts.length) {
   loadJson('data/publications.json').then(items => {
-    const list = (Array.isArray(items) ? items : []).filter(item => item && item.title);
+    const list = (Array.isArray(items) ? items : []).filter(item => item && item.title && !item.hidden);
     pubCounts.forEach(node => { node.textContent = String(list.length); });
     if (pubList) renderPublications(pubList, list);
   }).catch(() => {

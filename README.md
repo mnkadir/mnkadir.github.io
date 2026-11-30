@@ -28,7 +28,9 @@ This works from a phone too. Bookmark the form link.
 
 ### Add a publication
 
-Open **https://github.com/mnkadir/mnkadir.github.io/issues/new?template=add-publication.yml**, fill in the title, year, type and (ideally) the DOI link, and press **Create**. It is added to the Publications page, the publication count, and Recent news.
+Open **https://github.com/mnkadir/mnkadir.github.io/issues/new?template=add-publication.yml**, fill in the title, the authors (in order, separated by commas), year, type and (ideally) the DOI link, and press **Create**. It is added to the Publications page under the right group (journal articles, preprints, conference proceedings, or talks & posters), to the publication count, and to Recent news. Your name is shown in bold and a **First author** tag is added automatically when you are first.
+
+To hide an item from the page without deleting it, add `"hidden": true` to it in `data/publications.json`.
 
 ### Change or remove an item
 

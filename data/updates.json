@@ -47,6 +47,17 @@
     "images": []
   },
   {
+    "id": "2026-04-uf-gator-experience-record",
+    "type": "certificate",
+    "title": "UF Gator Experience Record: leadership, research and professional development",
+    "date": "2026-04-30",
+    "place": "University of Florida",
+    "summary": "Official record of co-curricular experience: Treasurer of the Graduate Students' Association of Bangladesh (Fall 2025), advanced research in the Department of Geological Sciences (Summer 2025), and graduate assistantship in the College of Liberal Arts and Sciences (since January 2022).",
+    "link": "",
+    "images": ["assets/updates/2026-04-uf-gator-experience-record-1.jpg", "assets/updates/2026-04-uf-gator-experience-record-2.jpg", "assets/updates/2026-04-uf-gator-experience-record-3.jpg"],
+    "captions": ["Leadership and Involvement: Treasurer, Graduate Students' Association of Bangladesh, Fall 2025.", "Research: Advanced Research, Department of Geological Sciences, Summer 2025.", "Professional Exploration and Development: Graduate Assistant, College of Liberal Arts and Sciences."]
+  },
+  {
     "id": "2025-12-agu-tidal-overtides-poster",
     "type": "conference",
     "title": "First-author poster at the AGU Annual Meeting 2025",
@@ -67,17 +78,19 @@
     "place": "Megalopolitan Coastal Transformation Hub (MACH)",
     "summary": "For developing science-communication materials for the MACH climate communication art initiative in the Spring 2025 semester.",
     "link": "",
-    "images": []
+    "images": ["assets/updates/2025-climate-communicator-certificate-1.jpg"],
+    "captions": ["Climate Communicator certificate of completion, Megalopolitan Coastal Transformation Hub (MACH), Spring 2025."]
   },
   {
-    "id": "2025-citi-rcr-certification",
+    "id": "2025-01-citi-human-research",
     "type": "certificate",
-    "title": "Physical & Natural Sciences Responsible Conduct of Research",
-    "date": "2025",
-    "place": "CITI Program",
-    "summary": "",
+    "title": "Research ethics training (CITI Program)",
+    "date": "2025-01-10",
+    "place": "CITI Program · University of Florida and Montclair State University",
+    "summary": "Human Subjects Research: IRB-01 Mandatory Training (2025) and Social & Behavioral Research Investigators (2022). Responsible Conduct of Research: Physical & Natural Sciences (2025), RCR for Students (2023) and RCR for Engineers (2022).",
     "link": "",
-    "images": []
+    "images": ["assets/updates/2025-01-citi-human-research-1.jpg", "assets/updates/2025-01-citi-human-research-2.jpg", "assets/updates/2022-citi-rcr-engineers-2.jpg", "assets/updates/2022-citi-rcr-engineers-1.jpg"],
+    "captions": ["Human Research: IRB-01 Mandatory Training, Basic Course. University of Florida, 10 January 2025.", "Human Research: Social / Behavioral Research Investigators and Key Personnel, Basic Course. University of Florida, 30 January 2022.", "Responsible Conduct of Research for Students. Montclair State University, 1 March 2023.", "Responsible Conduct of Research for Engineers. University of Florida, 9 February 2022."]
   },
   {
     "id": "2025-reflections-from-the-next-generation-of-climate",
@@ -99,8 +112,8 @@
     "place": "American Geophysical Union Annual Meeting, Washington, D.C.",
     "summary": "“Enhanced Geomorphic Enthalpy Framework for Modeling Coupled Subaerial and Subaqueous Evolution of Fluvial Deltas under Sea-Level Changes”, with Jorge Lorenzo-Trueba, William Anderson, Viet M. Bui and Vaughan R. Voller.",
     "link": "",
-    "images": ["assets/updates/2024-12-agu-enthalpy-poster-1.jpg"],
-    "captions": ["Presenting the geomorphic enthalpy poster on fluvial delta evolution at AGU 2024, Washington, D.C."],
+    "images": ["assets/updates/2024-12-agu-enthalpy-poster-1.jpg", "assets/updates/2024-12-agu-enthalpy-poster-2.jpg"],
+    "captions": ["Presenting the geomorphic enthalpy poster on fluvial delta evolution at AGU 2024, Washington, D.C.", "The full poster: Enhanced Geomorphic Enthalpy Framework for Modeling Coupled Subaerial and Subaqueous Evolution of Fluvial Deltas under Sea-Level Changes."],
     "project": "coastal"
   },
   {
@@ -122,7 +135,20 @@
     "summary": "“Complex Patterns of Sediment Erosion and Deposition under Sea-Level Variations Change: Insights from a Coupled Stratigraphic Experiment and Moving Boundary Modeling Approach for Fluvio-Deltaic Evolution”, with Jorge Lorenzo-Trueba, Anjali M. Fernandes and Arvind Singh.",
     "link": "https://doi.org/10.22541/essoar.171629676.69290430/v1",
     "link_label": "Read the preprint",
-    "images": []
+    "images": ["assets/updates/2024-csdms-poster-1.jpg"],
+    "captions": ["The CSDMS 2024 poster: coupling a stratigraphic flume experiment with a moving boundary model of fluvio-deltaic evolution."],
+    "project": "deltas"
+  },
+  {
+    "id": "2023-11-ijecc-reviewer-award",
+    "type": "award",
+    "title": "Certificate of Excellence in Reviewing",
+    "date": "2023-11-28",
+    "place": "International Journal of Environment and Climate Change",
+    "summary": "Awarded in recognition of an outstanding contribution to the quality of the journal as a peer reviewer.",
+    "link": "",
+    "images": ["assets/updates/2023-11-ijecc-reviewer-award-1.jpg"],
+    "captions": ["Certificate of Excellence in Reviewing 2023, International Journal of Environment and Climate Change."]
   },
   {
     "id": "2023-csdms-training",
@@ -143,7 +169,9 @@
     "summary": "“Quantifying estuarine bathymetric changes under sea-level cycles: Insights from a moving boundary framework”, with Jorge Lorenzo-Trueba.",
     "link": "https://doi.org/10.22541/essoar.170612216.66589059/v2",
     "link_label": "Read the preprint",
-    "images": []
+    "images": ["assets/updates/2023-04-msu-student-research-symposium-1.jpg"],
+    "captions": ["The symposium poster: a moving boundary framework for estuarine bathymetric change under sea-level cycles."],
+    "project": "coastal"
   },
   {
     "id": "2022-esri-arcgis-pro-geoprocessing",
@@ -159,11 +187,12 @@
     "id": "2021-iahr-flow-sediment-vegetation-webinar",
     "type": "certificate",
     "title": "Webinar: Research Trends in Flow–Sediment–Vegetation Interactions in Fluvial Systems",
-    "date": "2021",
+    "date": "2021-11-18",
     "place": "International Association for Hydro-Environment Engineering and Research (IAHR)",
     "summary": "",
     "link": "",
-    "images": []
+    "images": ["assets/updates/2021-iahr-flow-sediment-vegetation-webinar-1.jpg"],
+    "captions": ["IAHR certificate of participation, webinar on flow–sediment–vegetation interactions in fluvial systems, 18 November 2021."]
   },
   {
     "id": "2020-wur-agro-hydrological-modeling-workshop",
@@ -171,16 +200,6 @@
     "title": "International workshop on agro-hydrological modeling",
     "date": "2020",
     "place": "Wageningen Environmental Research",
-    "summary": "",
-    "link": "",
-    "images": []
-  },
-  {
-    "id": "2022-citi-rcr-engineers",
-    "type": "certificate",
-    "title": "Responsible Conduct of Research for Engineers",
-    "date": "2022",
-    "place": "CITI Program",
     "summary": "",
     "link": "",
     "images": []
@@ -199,11 +218,12 @@
     "id": "2019-nasa-arset-water-budgets",
     "type": "certificate",
     "title": "NASA ARSET: Using Earth Observations to Monitor Water Budgets for River Basin Management",
-    "date": "2019",
+    "date": "2019-04-03",
     "place": "NASA Applied Remote Sensing Training Program (online)",
-    "summary": "",
+    "summary": "Completed 13 March – 3 April 2019. Trainers: Amita Mehta and Sean McCartney.",
     "link": "",
-    "images": []
+    "images": ["assets/updates/2019-nasa-arset-water-budgets-1.jpg"],
+    "captions": ["NASA ARSET certificate of completion: Using Earth Observations to Monitor Water Budgets for River Basin Management, 2019."]
   },
   {
     "id": "2016-04-espa-summer-school-scholarship",
