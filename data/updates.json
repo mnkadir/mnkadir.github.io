@@ -195,6 +195,18 @@
     "captions": ["IAHR certificate of participation, webinar on flow–sediment–vegetation interactions in fluvial systems, 18 November 2021."]
   },
   {
+    "id": "2020-05-delta-out-of-shape-fieldwork",
+    "type": "fieldwork",
+    "title": "Multibeam bathymetric survey in the GBM Delta: Delta out of shape project",
+    "date": "2020-05",
+    "place": "Ganges–Brahmaputra–Meghna (GBM) Delta, Bangladesh",
+    "summary": "Field data collection with an international team: multibeam bathymetric survey from a survey vessel with DGPS positioning, and water-level gauging along the riverbank.",
+    "link": "",
+    "images": ["assets/updates/2020-05-delta-out-of-shape-fieldwork-1.jpg", "assets/updates/2020-05-delta-out-of-shape-fieldwork-2.jpg", "assets/updates/2020-05-delta-out-of-shape-fieldwork-3.jpg", "assets/updates/2020-05-delta-out-of-shape-fieldwork-4.jpg"],
+    "captions": ["Setting up survey instruments on the riverbank while the team installs a water-level gauge.", "The field team on board the survey vessel M.T. Noor-1.", "A GNSS antenna mounted on the gauge pole at the jetty.", "Live multibeam bathymetric survey: DGPS position, heading and depth logged along the survey line."],
+    "project": "gbm"
+  },
+  {
     "id": "2020-wur-agro-hydrological-modeling-workshop",
     "type": "certificate",
     "title": "International workshop on agro-hydrological modeling",
