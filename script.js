@@ -522,3 +522,139 @@ if (pubList || pubCounts.length) {
     pubList?.replaceChildren(el('p', { class: 'empty-note', text: 'The publication list could not be loaded. Please refresh the page.' }));
   });
 }
+
+// ---------- Theme toggle, site search, profile card and "On this page" bar ----------
+(() => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const root = document.documentElement;
+  const tools = el('div', { class: 'header-tools' });
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const SEARCH_ICON = 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.6-4.6';
+  const SUN = 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z';
+  const MOON = 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z';
+
+  // Theme
+  const themeBtn = el('button', { type: 'button', class: 'tool-btn' });
+  const setTheme = (mode, save) => {
+    root.dataset.theme = mode;
+    themeBtn.innerHTML = icon(mode === 'dark' ? SUN : MOON);
+    themeBtn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    themeBtn.title = themeBtn.getAttribute('aria-label');
+    if (save) try { localStorage.setItem('theme', mode); } catch (e) {}
+  };
+  setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+
+  // Search
+  const searchBtn = el('button', { type: 'button', class: 'tool-btn', 'aria-label': 'Search the site (press /)', title: 'Search (/)' });
+  searchBtn.innerHTML = icon(SEARCH_ICON);
+  tools.append(searchBtn, themeBtn);
+  header.insertBefore(tools, document.querySelector('.menu'));
+
+  const input = el('input', { type: 'search', placeholder: 'Search research, publications, news…', 'aria-label': 'Search the site', autocomplete: 'off' });
+  const results = el('ol', { class: 'search-results', 'aria-live': 'polite' });
+  const dialog = el('dialog', { class: 'search-dialog', 'aria-label': 'Site search' },
+    el('div', { class: 'search-bar' }, input, el('kbd', {}, 'Esc')), results);
+  document.body.append(dialog);
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+  const PAGES = { 'index.html': 'Home', 'about.html': 'About', 'research.html': 'Research', 'publications.html': 'Publications', 'highlights.html': 'Highlights', 'teaching.html': 'Teaching', 'contact.html': 'Contact', 'gallery.html': 'Gallery' };
+  let index = null;
+  const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+  async function buildIndex() {
+    const entries = [];
+    await Promise.all(Object.entries(PAGES).map(async ([file, label]) => {
+      try {
+        const doc = new DOMParser().parseFromString(await (await fetch(file)).text(), 'text/html');
+        doc.querySelectorAll('main h1, main h2, main h3').forEach(h => {
+          const box = h.closest('article, li, a, .skill-group, .project-row, .info-card, .principle, .video-card, .section-head, .current-project > div, .prose') || h.parentElement;
+          const anchor = h.id || box?.id || h.closest('[id]')?.id;
+          const title = clean(h.textContent);
+          const text = clean(box.innerHTML.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ')).replace(title, '').trim();
+          entries.push({ title, text: text.slice(0, 400), page: label, url: file + (anchor && anchor !== 'main' ? '#' + anchor : '') });
+        });
+      } catch (e) {}
+    }));
+    try { (await loadJson('data/publications.json')).forEach(p => entries.push({ title: p.title, text: [p.year, p.venue, (p.authors || []).join(', ')].join(' · '), page: 'Publication', url: p.url || 'publications.html' })); } catch (e) {}
+    try { (await loadJson('data/updates.json')).forEach(u => entries.push({ title: u.title, text: clean([u.date, u.place, u.summary].join(' · ')), page: TYPES[u.type] || 'Highlight', url: 'highlights.html#' + u.id })); } catch (e) {}
+    const seen = new Set();
+    return entries.filter(e => e.title && !seen.has(e.title + e.page) && seen.add(e.title + e.page));
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mark = (s, terms) => terms.reduce((out, t) => out.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<mark>$1</mark>'), esc(s));
+  function render() {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(t => t.length > 1);
+    if (!index) { results.innerHTML = '<li class="search-note">Loading…</li>'; return; }
+    if (!terms.length) { results.innerHTML = '<li class="search-note">Try “Delaware”, “Delft3D”, “AGU” or “teaching”.</li>'; return; }
+    const hits = index.map(e => {
+      const t = e.title.toLowerCase(), x = e.text.toLowerCase();
+      if (!terms.every(w => t.includes(w) || x.includes(w))) return null;
+      return { e, score: terms.reduce((s, w) => s + (t.includes(w) ? 3 : 1), 0) };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
+    results.innerHTML = hits.length ? hits.map(({ e }) => {
+      const pos = Math.max(0, e.text.toLowerCase().indexOf(terms[0]) - 60);
+      const snip = (pos ? '…' : '') + e.text.slice(pos, pos + 160) + '…';
+      const ext = /^https?:/.test(e.url) ? ' target="_blank" rel="noopener"' : '';
+      return `<li><a href="${esc(e.url)}"${ext}><small>${esc(e.page)}</small><strong>${mark(e.title, terms)}</strong><span>${mark(snip, terms)}</span></a></li>`;
+    }).join('') : '<li class="search-note">No matches. Try a broader word.</li>';
+  }
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    const links = [...results.querySelectorAll('a')];
+    if (e.key === 'ArrowDown' && links.length) { e.preventDefault(); links[0].focus(); }
+  });
+  results.addEventListener('keydown', e => {
+    const links = [...results.querySelectorAll('a')], i = links.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(i + 1, links.length - 1)]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? links[i - 1] : input).focus(); }
+  });
+  results.addEventListener('click', e => { if (e.target.closest('a')) dialog.close(); });
+  const openSearch = async () => {
+    dialog.showModal(); input.focus(); render();
+    if (!index) { index = await buildIndex(); render(); }
+  };
+  searchBtn.addEventListener('click', openSearch);
+  addEventListener('keydown', e => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); if (!dialog.open) openSearch(); }
+  });
+
+  // Inner pages: compact author card in the page header
+  const hero = document.querySelector('.page-hero .shell');
+  if (hero && page !== 'about') {
+    hero.classList.add('with-card');
+    const card = el('aside', { class: 'author-card', 'aria-label': 'Author profile' });
+    card.innerHTML = `<img src="assets/md-nurul-kadir.jpg" alt="" width="72" height="72"><div><strong>Md Nurul Kadir</strong><span>Ph.D. researcher · University of Florida</span><span class="author-status">Open to faculty, research &amp; engineering roles</span><nav aria-label="Profiles"><a href="https://scholar.google.com/citations?user=dc0bK9sAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="https://orcid.org/0000-0003-3397-5763" target="_blank" rel="noopener">ORCID</a><a href="https://www.linkedin.com/in/md-nurul-kadir" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/mnkadir" target="_blank" rel="noopener">GitHub</a></nav></div>`;
+    hero.append(card);
+  }
+
+  // Inner pages: sticky "On this page" bar with scroll-spy (a tide line that fills as you read)
+  const main = document.querySelector('main');
+  if (!document.querySelector('.page-hero') || !main) return;
+  const slug = s => clean(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  const sections = [...main.querySelectorAll(':scope > section')].slice(1).map(sec => {
+    const label = sec.querySelector('.section-label, .section-head > p, .page-kicker')?.textContent || sec.querySelector('h2')?.textContent;
+    if (!label) return null;
+    if (!sec.id) sec.id = slug(label);
+    return { sec, label: clean(label) };
+  }).filter(Boolean);
+  if (sections.length < 2) {
+    sections.length = 0;
+    main.querySelectorAll('.project-row[id]').forEach(sec => {
+      const label = sec.querySelector('h2')?.textContent;
+      if (label) sections.push({ sec, label: clean(label) });
+    });
+  }
+  if (sections.length < 2) return;
+  const bar = el('nav', { class: 'toc-bar', 'aria-label': 'On this page' });
+  bar.innerHTML = `<div class="shell"><span class="toc-title">On this page</span>${sections.map(s => `<a href="#${s.sec.id}">${esc(s.label)}</a>`).join('')}</div>`;
+  document.querySelector('.page-hero').after(bar);
+  const links = [...bar.querySelectorAll('a')];
+  const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    links.forEach(a => a.classList.toggle('active', a.hash === '#' + entry.target.id));
+    bar.querySelector('a.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s.sec));
+})();
