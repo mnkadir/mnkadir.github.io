@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2–M4 tidal sensitivity experiment — Md Nurul Kadir</title>
+<meta name="description" content="Interactive companion to Kadir et al. (2026), A Century of Tidal Transformation in the Delaware Estuary: explore how M4 overtide amplitude and phase change how long water stays above a flood threshold.">
+<meta property="og:title" content="M2–M4 tidal sensitivity experiment">
+<meta property="og:description" content="Interactive companion to the Delaware Estuary tidal-transformation paper by Md Nurul Kadir et al.">
+<meta property="og:image" content="https://mnkadir.github.io/assets/featured/delaware-tide-duration-figure.webp">
+<link rel="icon" href="../assets/favicon.svg">
+<style>
+:root{color-scheme:light;--ink:#162c3a;--muted:#59707c;--line:#d7e2e7;--blue:#2563eb;--orange:#b76b13;--green:#087b62;--red:#c6434b}
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;font:15px/1.5 system-ui,Segoe UI,sans-serif;color:var(--ink)}main{max-width:1280px;margin:auto;padding:28px 24px 40px}header{margin-bottom:20px}h1{font-size:clamp(24px,3vw,34px);line-height:1.13;margin:0 0 8px;letter-spacing:-.035em}h2{font-size:18px;margin:0 0 12px}p{margin:6px 0;color:var(--muted)}.layout{display:grid;grid-template-columns: minmax(245px,300px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 3px 12px #1c47500a}.control{margin:0 0 20px}.control label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}.control input[type=number]{width:86px;border:1px solid #b8cbd3;border-radius:6px;padding:5px 6px;font:inherit;color:inherit;text-align:right}.control input[type=range]{width:100%;accent-color:var(--green);margin:10px 0 0}.limits{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.buttons{display:flex;flex-wrap:wrap;gap:8px}button{border:1px solid #b6cbd1;background:#fff;border-radius:7px;color:var(--ink);padding:9px 11px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}button:hover{background:#e9f5f0}button:focus-visible,input:focus-visible{outline:3px solid #83cfc3;outline-offset:2px}.primary{background:#087b62;color:white;border-color:#087b62}.primary:hover{background:#05654e}.legend{display:flex;gap:12px 20px;flex-wrap:wrap;font-size:13px;margin-bottom:9px}.legend span{display:inline-flex;gap:6px;align-items:center}.swatch{width:20px;height:3px;display:inline-block}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}.metric{background:#f0f5f6;border-radius:8px;padding:12px}.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:clamp(18px,2.6vw,26px);font-variant-numeric:tabular-nums}.plot{width:100%;display:block}hr{border:none;border-top:1px solid var(--line);margin:18px 0}.note{font-size:13px}.equation{background:#f0f5f6;border-radius:8px;padding:10px;font-family:Cambria,Georgia,serif;font-size:16px;overflow-wrap:anywhere}.footer{margin-top:18px}.exports{justify-content:space-between;align-items:center}.detail{font-size:13px;color:var(--muted)}@media(max-width:760px){main{padding:18px 12px}.layout{grid-template-columns:1fr}.metrics{gap:6px}.metric{padding:8px}.panel{padding:14px}}
+.sitebar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:-4px 0 18px;padding:12px 16px;border-radius:12px;background:#071c24;color:#cfe9e6;font-size:14px}.sitebar a{color:#31d2c5;font-weight:600;text-decoration:none}.sitebar a:hover{text-decoration:underline}.sitebar .refs{display:flex;flex-wrap:wrap;gap:6px 16px}.paper{margin-top:8px;padding:10px 14px;border-left:4px solid #087b62;background:#fff;border-radius:0 8px 8px 0;color:var(--ink)}.paper a{color:#087b62;font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="sitebar" aria-label="Site"><a href="../index.html">← Md Nurul Kadir · Home</a><span class="refs"><a href="../research.html#coastal">Research project</a><a href="https://doi.org/10.22541/essoar.15008019/v1" target="_blank" rel="noopener">Preprint ↗</a><a href="https://github.com/mnkadir/delaware-tidal-harmonic-evolution_V1.0.1" target="_blank" rel="noopener">Code ↗</a></span></nav>
+<header><h1>M₂–M₄ tidal sensitivity experiment</h1><p>Explore how overtide amplitude and relative phase affect water-level duration above a fixed threshold.</p><p class="paper">Interactive companion to <strong>Kadir, M. N., Lorenzo-Trueba, J., Naher, T., Talke, S. A., Wahl, T., &amp; Dangendorf, S. (2026). A Century of Tidal Transformation in the Delaware Estuary: Anthropogenic Modification, Nonlinear Harmonic Response, and Flood-Relevant High-Water Duration.</strong> Submitted to <em>JGR: Oceans</em>; preprint: <a href="https://doi.org/10.22541/essoar.15008019/v1" target="_blank" rel="noopener">ESS Open Archive ↗</a></p></header>
+<div class="layout">
+<aside class="panel"><h2>Model parameters</h2>
+<div id="controls"></div>
+<p class="detail">Amplitude ratio A₄/A₂: <strong id="ratio"></strong></p>
+<hr><h2>Illustrative scenarios</h2><div class="buttons"><button data-preset="original" class="primary">Original settings</button><button data-preset="small">Small overtide</button><button data-preset="strong">Strong overtide</button><button data-preset="flat">Flattened crest</button><button data-preset="none">M₂ only</button></div>
+<hr><p class="note">All scenarios are theoretical, not fitted to Philadelphia observations. The original example deliberately allows a large amplitude ratio.</p>
+</aside>
+<section class="panel">
+<h2>Tidal elevation over one M₂ cycle</h2>
+<div class="legend"><span><i class="swatch" style="background:#2563eb"></i>M₂</span><span><i class="swatch" style="background:#b76b13"></i>M₄</span><span><i class="swatch" style="background:#087b62"></i>M₂ + M₄</span><span><i class="swatch" style="border-top:2px dashed #c6434b"></i>Threshold</span></div>
+<svg id="chart" class="plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 415" role="img" aria-label="M2 and M4 constituent curves and combined tide with threshold" font-family="Arial, sans-serif"></svg>
+<div class="metrics" aria-live="polite"><div class="metric"><span>M₂ only</span><strong id="base"></strong></div><div class="metric"><span>M₂ + M₄</span><strong id="combined"></strong></div><div class="metric"><span>M₄ effect on duration</span><strong id="delta"></strong></div></div>
+<p class="note" id="interpretation"></p>
+<hr><div class="buttons exports"><div class="buttons"><button id="csv">Export data (CSV)</button><button id="svg">Export plot (SVG)</button><button id="png">Export plot (PNG)</button></div></div>
+</section>
+</div>
+<section class="panel footer"><h2>Mathematical definition</h2>
+<div class="equation">η₂ = A₂ cos[ω(t − T/2)]<br>η₄ = A₄ cos[2ω(t − T/2) − Δφ]<br>η = η₂ + η₄ &nbsp; | &nbsp; Δφ = φ₄ − 2φ₂ &nbsp; | &nbsp; ω = 2π/T &nbsp; | &nbsp; T = 12.42 h</div>
+<p class="note">The M₂ crest is centered in the plotted cycle. The phase convention is cosine lag; Δφ is converted from degrees to radians. The threshold is fixed relative to zero mean water level. Duration is the total time η exceeds the threshold, estimated on 40,000 equal midpoint intervals per cycle (about 1.12 seconds each); the M₄ effect is combined duration minus M₂-only duration. It is not a prediction of total annual inundation, nor does it account for other tidal constituents, changing mean sea level or surge.</p>
+</section>
+</main>
+<script>
+'use strict';
+const T=12.42;
+const options=[
+{id:'a2',label:'M₂ amplitude (m)',min:0.1,max:2,step:0.01},
+{id:'a4',label:'M₄ amplitude (m)',min:0,max:0.5,step:0.01},
+{id:'phase',label:'Relative phase Δφ (°)',min:0,max:360,step:1},
+{id:'threshold',label:'Threshold (m)',min:-1,max:2,step:0.01}
+];
+const presets={original:[0.75,0.46,15,0.75],small:[1,0.05,0,0.8],strong:[1,0.3,0,0.8],flat:[1,0.25,180,0.7],none:[1,0,0,0.8]};
+let values=presets.original.slice();
+const $=id=>document.getElementById(id);
+const fmt=(v,i)=>i===2?String(Math.round(v)):v.toFixed(2);
+options.forEach((o,i)=>{
+ $('controls').insertAdjacentHTML('beforeend','<div class="control"><label for="'+o.id+'Number">'+o.label+'<input id="'+o.id+'Number" type="number" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'"></label><input aria-label="'+o.label+'" id="'+o.id+'" type="range" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'"><div class="limits"><span>'+o.min+'</span><span>'+o.max+'</span></div></div>');
+ $(o.id).addEventListener('input',e=>{values[i]=+e.target.value;$(o.id+'Number').value=fmt(values[i],i);draw();});
+ $(o.id+'Number').addEventListener('change',e=>{const n=e.target.valueAsNumber;if(Number.isFinite(n)) values[i]=Math.max(o.min,Math.min(o.max,Math.round(n/o.step)*o.step));sync();draw();});
+});
+function sync(){options.forEach((o,i)=>{$(o.id).value=values[i];$(o.id+'Number').value=fmt(values[i],i);});}
+function tide(t,p=values){const [a,b,d]=p,x=2*Math.PI*(t/T-0.5);const m2=a*Math.cos(x),m4=b*Math.cos(2*x-d*Math.PI/180);return [m2,m4,m2+m4];}
+function duration(p=values){let n=40000,base=0,combined=0;for(let i=0;i<n;i++){const [a,,s]=tide(T*(i+0.5)/n,p);base+=a>p[3];combined+=s>p[3];}return [base*T/n,combined*T/n];}
+let lastDuration;
+function draw(){
+ const [a,b,phase,h]=values;const [base,combined]=duration();lastDuration=[base,combined];const delta=(combined-base)*60;
+ $('ratio').textContent=(b/a).toFixed(3);
+ $('base').textContent=base.toFixed(2)+' h';$('combined').textContent=combined.toFixed(2)+' h';$('delta').textContent=(delta>0.005?'+':'')+delta.toFixed(1)+' min';$('delta').style.color=delta>0.005?'#087b62':delta<-.005?'#c6434b':'#162c3a';
+ $('interpretation').textContent='Green shading indicates the combined tide above the threshold. '+(Math.abs(delta)<0.005?'M₄ does not change duration at these settings.':'M₄ '+(delta>0?'increases':'decreases')+' duration by '+Math.abs(delta).toFixed(1)+' minutes per M₂ cycle.');
+ const left=76,right=794,top=40,bottom=337;const extent=Math.max(a+b,Math.abs(h),.4)*1.1;
+ const X=t=>left+(right-left)*t/T,Y=y=>(top+bottom)/2-(bottom-top)*y/(2*extent);
+ let svg='<rect width="820" height="415" fill="white"/>';
+ svg+='<text x="76" y="20" fill="#334953" font-size="13">A₂ = '+a.toFixed(2)+' m | A₄ = '+b.toFixed(2)+' m | Δφ = '+phase+'° | threshold = '+h.toFixed(2)+' m</text>';
+ for(let i=-3;i<=3;i++){let y=extent*i/3;svg+='<line x1="'+left+'" x2="'+right+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="'+(i===0?'#a9bac1':'#e0e8eb')+'"/><text x="'+(left-10)+'" y="'+(Y(y)+4)+'" text-anchor="end" font-size="12" fill="#435763">'+y.toFixed(2)+'</text>'}
+ for(let i=0;i<=6;i++){let t=T*i/6;svg+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+top+'" y2="'+bottom+'" stroke="#e0e8eb"/><text x="'+X(t)+'" y="'+(bottom+20)+'" text-anchor="middle" font-size="12" fill="#435763">'+t.toFixed(2)+'</text>'}
+ const N=1000,points=Array.from({length:N+1},(_,i)=>{let t=T*i/N;return [t,...tide(t)]});
+ let shade='M '+X(0)+' '+Y(h);points.forEach(row=>shade+=' L '+X(row[0]).toFixed(2)+' '+Y(Math.max(h,row[3])).toFixed(2));shade+=' L '+X(T)+' '+Y(h)+' Z';
+ svg+='<path d="'+shade+'" fill="#b7e8d8" opacity=".65"/>';
+ [[1,'#2563eb',2.2],[2,'#b76b13',2.2],[3,'#087b62',3.2]].forEach(([i,c,w])=>{let d=points.map((p,j)=>(j?'L':'M')+X(p[0]).toFixed(2)+' '+Y(p[i]).toFixed(2)).join(' ');svg+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>'});
+ svg+='<line x1="'+left+'" x2="'+right+'" y1="'+Y(h)+'" y2="'+Y(h)+'" stroke="#c6434b" stroke-width="2" stroke-dasharray="7 5"/>';
+ svg+='<path d="M'+left+' '+top+' V'+bottom+' H'+right+'" fill="none" stroke="#637b86"/><text x="435" y="385" text-anchor="middle" fill="#162c3a" font-size="14">Time (hours)</text><text transform="translate(20 188) rotate(-90)" text-anchor="middle" fill="#162c3a" font-size="14">Water level relative to mean (m)</text>';
+ svg+='<g font-size="12" fill="#334953"><text x="76" y="408">M₂ only: '+base.toFixed(2)+' h   |   M₂ + M₄: '+combined.toFixed(2)+' h   |   Difference: '+(delta>0?'+':'')+delta.toFixed(1)+' min</text></g>';
+ $('chart').innerHTML=svg;
+}
+function file(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function svgContent(){const chart=$('chart').cloneNode(true);chart.setAttribute('width','820');chart.setAttribute('height','415');let legend=document.createElementNS('http://www.w3.org/2000/svg','g');legend.setAttribute('font-size','12');legend.setAttribute('fill','#334953');legend.innerHTML='<rect x="460" y="26" width="330" height="13" fill="white"/><text x="462" y="36" fill="#2563eb">M₂</text><text x="510" y="36" fill="#b76b13">M₄</text><text x="558" y="36" fill="#087b62">M₂ + M₄</text><text x="650" y="36" fill="#c6434b">Threshold</text>';chart.append(legend);return new XMLSerializer().serializeToString(chart);}
+$('csv').onclick=()=>{const [a,b,p,h]=values,[d2,d24]=lastDuration;let rows=['time_hours,M2_m,M4_m,combined_m,threshold_m,M2_above_threshold,combined_above_threshold,A2_m,A4_m,relative_phase_deg,duration_M2_h,duration_combined_h,delta_duration_min'];for(let i=0;i<=1242;i++){let t=T*i/1242,[x,y,z]=tide(t);rows.push([t.toFixed(4),x.toFixed(8),y.toFixed(8),z.toFixed(8),h,+(x>h),+(z>h),a,b,p,d2.toFixed(8),d24.toFixed(8),((d24-d2)*60).toFixed(6)].join(','));}file(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'}),'M2_M4_tidal_data.csv');};
+$('svg').onclick=()=>file(new Blob([svgContent()],{type:'image/svg+xml;charset=utf-8'}),'M2_M4_plot.svg');
+$('png').onclick=()=>{const url=URL.createObjectURL(new Blob([svgContent()],{type:'image/svg+xml;charset=utf-8'})),img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=2460;canvas.height=1245;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{if(blob)file(blob,'M2_M4_plot.png');},'image/png');URL.revokeObjectURL(url);};img.onerror=()=>{URL.revokeObjectURL(url);alert('PNG export failed. Please use SVG export instead.');};img.src=url;};
+document.querySelectorAll('[data-preset]').forEach(button=>button.onclick=()=>{values=presets[button.dataset.preset].slice();sync();draw();});
+sync();draw();
+</script></body></html>

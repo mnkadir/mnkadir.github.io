@@ -559,7 +559,7 @@ if (pubList || pubCounts.length) {
   document.body.append(dialog);
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
-  const PAGES = { 'index.html': 'Home', 'about.html': 'About', 'research.html': 'Research', 'publications.html': 'Publications', 'highlights.html': 'Highlights', 'teaching.html': 'Teaching', 'contact.html': 'Contact', 'gallery.html': 'Gallery' };
+  const PAGES = { 'index.html': 'Home', 'about.html': 'About', 'research.html': 'Research', 'publications.html': 'Publications', 'highlights.html': 'Highlights', 'teaching.html': 'Teaching', 'contact.html': 'Contact', 'gallery.html': 'Gallery', 'tools/m2-m4-tidal-sensitivity.html': 'Interactive tool' };
   let index = null;
   const clean = s => (s || '').replace(/\s+/g, ' ').trim();
   async function buildIndex() {
