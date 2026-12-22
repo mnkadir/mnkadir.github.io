@@ -625,7 +625,7 @@ if (pubList || pubCounts.length) {
   if (hero && page !== 'about') {
     hero.classList.add('with-card');
     const card = el('aside', { class: 'author-card', 'aria-label': 'Author profile' });
-    card.innerHTML = `<img src="assets/md-nurul-kadir.jpg" alt="" width="72" height="72"><div><strong>Md Nurul Kadir</strong><span>Ph.D. researcher · University of Florida</span><span class="author-status">Open to faculty, research &amp; engineering roles</span><nav aria-label="Profiles"><a href="https://scholar.google.com/citations?user=dc0bK9sAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="https://orcid.org/0000-0003-3397-5763" target="_blank" rel="noopener">ORCID</a><a href="https://www.linkedin.com/in/md-nurul-kadir" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/mnkadir" target="_blank" rel="noopener">GitHub</a></nav></div>`;
+    card.innerHTML = `<img src="assets/md-nurul-kadir.jpg" alt="" width="72" height="72"><div><strong>Md Nurul Kadir</strong><span>Ph.D. candidate · University of Florida</span><span class="author-status">Open to faculty, research &amp; engineering roles</span><nav aria-label="Profiles"><a href="https://scholar.google.com/citations?user=dc0bK9sAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="https://orcid.org/0000-0003-3397-5763" target="_blank" rel="noopener">ORCID</a><a href="https://www.linkedin.com/in/md-nurul-kadir" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/mnkadir" target="_blank" rel="noopener">GitHub</a></nav></div>`;
     hero.append(card);
   }
 

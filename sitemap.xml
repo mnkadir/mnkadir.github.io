@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mnkadir.github.io/</loc></url>
-  <url><loc>https://mnkadir.github.io/about.html</loc></url>
-  <url><loc>https://mnkadir.github.io/research.html</loc></url>
-  <url><loc>https://mnkadir.github.io/publications.html</loc></url>
-  <url><loc>https://mnkadir.github.io/highlights.html</loc></url>
-  <url><loc>https://mnkadir.github.io/teaching.html</loc></url>
-  <url><loc>https://mnkadir.github.io/contact.html</loc></url>
+  <url><loc>https://mnkadir.github.io/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/about.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/research.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/publications.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/highlights.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/teaching.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/contact.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/gallery.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mnkadir.github.io/tools/m2-m4-tidal-sensitivity.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
